@@ -24,6 +24,30 @@
           "value": "这个欧拉乘积数列已知收敛到一。猜想询问它是否仍会在相邻两项之间出现无穷多次严格上升。"
         }
       },
+      "review": {
+        "boundary_cases": "A cutoff of zero is included and still forces a positive witness. Every compared product input is at least two, and no prime factor has a zero denominator.",
+        "correspondence": {
+          "conclusion": "At each witness, the Euler product of the factorial at that index plus one is strictly less than the product of the next factorial plus one.",
+          "correspondence": "The frozen target expands the sequence definition and gives each source quantifier, its natural-number domain and the strict real comparison directly.",
+          "definitions": "The paper introduces strictly ordered prime divisors on page one, defines their product on page three and evaluates that product on factorials plus one on page sixteen.",
+          "hypotheses": "Every cutoff is a nonnegative integer, and its witness is strictly larger and hence positive. Both factorial arguments plus one lie in the domain of the product.",
+          "reviewer": "site-review-aHAFeijM-Zqovy-PmlG02odxkD1KjPulFO5FZ3EiN8U",
+          "scope": "The target covers the full Conjecture Thirty-Four. The printed definition under Conjecture Thirty-Five gives the same sequence. The separate factorial-power limit is Conjecture Thirty-Six.",
+          "source_statement": "Joshua Zelinsky’s Conjecture Thirty-Four on page sixteen asks for arbitrarily large indices with a strict increase of the sequence defined immediately before it."
+        },
+        "dependencies": "The target uses Mathlib for the factorial, finite products of prime divisors, real division and order. No conclusion of Theorem Thirty or Conjecture Thirty-Six is assumed.",
+        "domains": "Natural numbers model the nonnegative cutoffs and positive witnesses. Distinct prime factors are natural numbers, and the individual factors and their products are real.",
+        "evidence": {
+          "audit_sha256": "a0d7b832d5d966c0295113bbe537d54a2d69061b4351daf26d2eef582f68d221",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f39f89edf8781fe24b9b99c45a573bef06ff4ab08345df304aa5812ed1e35e8"
+        },
+        "nonvacuity": "Eligible indices exist beyond every cutoff, but their existence alone does not establish the strict comparison. The inequality is included in the same witness condition.",
+        "preparer": "site-publication-ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
+        "reviewer": "site-review-aHAFeijM-Zqovy-PmlG02odxkD1KjPulFO5FZ3EiN8U",
+        "source_sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784",
+        "target_digest": "4d915f839d9e687439dfe8fe18488b1eb12eba74386c7d24a33f2af9bf1b0165"
+      },
       "source": {
         "authors": [
           "Joshua Zelinsky"
@@ -34,7 +58,7 @@
         "revision": "ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
         "sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d915f839d9e687439dfe8fe18488b1eb12eba74386c7d24a33f2af9bf1b0165"
     }
   }

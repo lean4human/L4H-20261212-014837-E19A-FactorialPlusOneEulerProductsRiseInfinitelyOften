@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty product at one is one. Each selected prime is at least two and gives a positive denominator. Zero is outside the source definition and is never used as a product input in the target.",
+      "clause": "distinct-prime-product",
+      "conclusion": "The Lean local definition returns the real Euler product whose two consecutive factorial arguments are compared in the conjecture.",
+      "definitions": "The ordered prime factors introduced on page one are distinct. The product on page three multiplies each such prime divided by one less than that prime. The Lean finset represents exactly these primes on positive inputs.",
+      "dependencies": "Mathlib provides natural-number prime-factor finsets, finite products and real arithmetic. The product is defined directly in the target.",
+      "hypotheses": "Page three uses the prime factorization of a positive integer. Both applications in the target use a factorial plus one, which is at least two.",
+      "nonvacuity": "Both factorial inputs are at least two and have a prime divisor, so each application in the conjecture uses a genuine finite product.",
+      "quantifiers": "For each positive integer input, the definition ranges over its finite set of prime divisors. Each divisor in that set contributes once.",
+      "scope_and_credit": "Joshua Zelinsky gives the distinct-prime product in the introduction on page three and uses it to define the factorial sequence on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff zero already forces a positive witness. Using a strict cutoff gives the same arbitrarily-large property as a weak cutoff, by advancing the cutoff by one in the weak version.",
+      "clause": "unbounded-positive-indices",
+      "conclusion": "For each prescribed cutoff there must be a later index admitting the strict comparison. This is equivalent to infinitely many such positive integer indices.",
+      "definitions": "Natural numbers index the factorials. The witness is tied by conjunction to the required strict comparison for that same index.",
+      "dependencies": "This clause uses the natural-number order and ordinary existential and universal quantification. The paper imposes no extra hypothesis on a cutoff.",
+      "hypotheses": "The cutoff may be any natural number, including zero. The witness lies strictly above it, which ensures the positive index required in the manuscript.",
+      "nonvacuity": "Every cutoff admits positive indices beyond it, but those indices qualify only if their own adjacent products satisfy the strict inequality.",
+      "quantifiers": "The paper asks for arbitrarily large indices. A universally quantified natural-number cutoff followed by an existential witness strictly above it expresses exactly this unboundedness.",
+      "scope_and_credit": "This quantifier structure expands the phrase arbitrarily large in Joshua Zelinsky’s Conjecture Thirty-Four on page sixteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison excludes equality. At the first positive index the two factorial arguments would be two and three, both in the product domain. Each selected witness must satisfy its own comparison.",
+      "clause": "strict-successive-increase",
+      "conclusion": "The product at the current index is strictly less than the product at the next index. The factorial on the right is taken after incrementing the index.",
+      "definitions": "Page sixteen defines the relevant sequence by evaluating the distinct-prime product at the factorial of the index plus one. The target substitutes that definition at the index and at its successor.",
+      "dependencies": "Expansion uses the factorial sequence definition on page sixteen and the prime-divisor product on page three. The theorem statement assumes no previously proved limit.",
+      "hypotheses": "The index is positive by the strict cutoff. Taking a factorial and adding one makes both product arguments positive. The comparison has no primality or compositeness hypothesis on either argument.",
+      "nonvacuity": "The displayed conclusion imposes a strict comparison of two particular real products at each witness. The convergence established by Theorem Thirty leaves the signs of adjacent differences undetermined.",
+      "quantifiers": "The same witness index selected above each cutoff appears in both terms, with its successor used for the second product.",
+      "scope_and_credit": "Joshua Zelinsky states this strict increase in Conjecture Thirty-Four. Conjecture Thirty-Five repeats the comparison for the same sequence as printed, and the paper offers conditional support for the plus sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index of zero cannot satisfy the bound even for the cutoff zero. The prime two, if selected, gives a real denominator of one. Prime multiplicities have no effect on the product.",
+      "clause": "positive-index-and-real-values",
+      "conclusion": "The frozen proposition compares real Euler product values for consecutive positive indices throughout the quantified assertion.",
+      "definitions": "Lean coerces each prime to a real number before division. Its product and the less-than comparison of its values are therefore real-valued arithmetic and real order respectively.",
+      "dependencies": "The domains use Mathlib’s natural numbers, real numbers and coercions. Prime inputs make the real division well-defined in the ordinary mathematical sense.",
+      "hypotheses": "The manuscript’s explicit positive index condition follows from a witness being strictly larger than the nonnegative cutoff. Its product inputs are positive by their factorial-plus-one form.",
+      "nonvacuity": "The positivity constraints leave an unbounded set of eligible indices at each cutoff, and real strict order still imposes the mathematical increase condition.",
+      "quantifiers": "The positive index restriction applies to each existential witness. The local product returns a real value for every natural-number input used in the comparison.",
+      "scope_and_credit": "These domain choices formalize Zelinsky’s positive integer prime-factor convention and the comparison of the real product values in the original conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f39f89edf8781fe24b9b99c45a573bef06ff4ab08345df304aa5812ed1e35e8",
+  "repository": "lean4human/L4H-20261212-014837-E19A-FactorialPlusOneEulerProductsRiseInfinitelyOften",
+  "reviewer_operation": "site-review-aHAFeijM-Zqovy-PmlG02odxkD1KjPulFO5FZ3EiN8U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Thirty-Four on page sixteen gives the entire request in one sentence. The immediately preceding sequence definition and the prime-divisor product on page three supply the definitions, and page one fixes the distinct-prime convention. The four anchors cover the product, the unbounded positive witness, the strict comparison with the successor, and the domains. Theorem Thirty and the prime discussion provide context for the conjecture. Neither is a hypothesis in its statement.",
+  "source_digest": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784",
+  "target_id": "proposition"
+}
