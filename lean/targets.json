@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014837-E19A-FactorialPlusOneEulerProductsRiseInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbb{P}$ denote the set of prime numbers. For a positive integer $m$, define the product over the distinct prime divisors of $m$ by\n\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\in\\mathbb{P}}}\\frac{p}{p-1}.\n$$\n\nFor every nonnegative integer $N$, there is a positive integer $n>N$ such that\n\n$$\nH(n!+1)<H((n+1)!+1).\n$$",
+          "title": "Zelinsky’s conjecture on infinitely many increases in factorial-plus-one Euler products",
+          "value": "The conjecture asks whether a sequence of Euler products known to converge to one still has infinitely many strict increases between consecutive terms."
+        },
+        "zh": {
+          "statement": "记 $\\mathbb{P}$ 为素数集合。对正整数 $m$，定义其不同素因子上的乘积\n\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\in\\mathbb{P}}}\\frac{p}{p-1}.\n$$\n\n对每个非负整数 $N$，都存在正整数 $n>N$，使得\n\n$$\nH(n!+1)<H((n+1)!+1).\n$$",
+          "title": "泽林斯基关于阶乘加一的欧拉乘积无穷多次严格上升的猜想",
+          "value": "这个欧拉乘积数列已知收敛到一。猜想询问它是否仍会在相邻两项之间出现无穷多次严格上升。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joshua Zelinsky"
+        ],
+        "locator": "Section Three, Conjecture Thirty-Four on page sixteen. The distinct-prime product is defined in the introduction on page three.",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky defined the product and posed this conjecture. Theorem Thirty of the same paper shows that the sequence of products in the conjecture converges to one.",
+        "revision": "ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
+        "sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784"
+      },
+      "state": "preparing",
+      "target_digest": "4d915f839d9e687439dfe8fe18488b1eb12eba74386c7d24a33f2af9bf1b0165"
+    }
+  }
 }
