@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{P}$ denote the set of prime numbers. For a positive integer $m$, define the product over the distinct prime divisors of $m$ by\n\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\in\\mathbb{P}}}\\frac{p}{p-1}.\n$$",
+      "id": "distinct-prime-product",
+      "lean_fragment": "let H (m : ℕ) : ℝ :=\n    Finset.prod m.primeFactors (fun p => (p : ℝ) / ((p : ℝ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative integer $N$, there is a positive integer $n>N$ such that",
+      "id": "unbounded-positive-indices",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH(n!+1)<H((n+1)!+1).\n$$",
+      "id": "strict-successive-increase",
+      "lean_fragment": "H (n.factorial + 1) < H ((n + 1).factorial + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ ranges over the positive integers. The product and the comparison of its values are taken in $\\mathbb{R}$.",
+      "id": "positive-index-and-real-values",
+      "lean_fragment": "let H (m : ℕ) : ℝ :=\n    Finset.prod m.primeFactors (fun p => (p : ℝ) / ((p : ℝ) - 1))\n  ∀ N : ℕ, ∃ n : ℕ, N < n ∧\n    H (n.factorial + 1) < H ((n + 1).factorial + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition defines the real product over distinct prime divisors and expresses the conjecture by requiring a strict increase above every nonnegative integer cutoff.",
+      "credit": "Joshua Zelinsky defined the prime-divisor product and posed Conjecture Thirty-Four in his article On the Small Prime Factors of a Non-Deficient Number. His Theorem Thirty establishes the convergence of the sequence to one.",
+      "motivation": "Theorem Thirty shows that the Euler products of factorials plus one converge to one. Zelinsky asks whether the product at the next index is strictly larger for infinitely many positive indices.",
+      "statement": "Let $\\mathbb{P}$ denote the set of prime numbers. For a positive integer $m$, define the product over the distinct prime divisors of $m$ by\n\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\in\\mathbb{P}}}\\frac{p}{p-1}.\n$$\n\nFor every nonnegative integer $N$, there is a positive integer $n>N$ such that\n\n$$\nH(n!+1)<H((n+1)!+1).\n$$",
+      "title": "Zelinsky’s conjecture on infinitely many increases in factorial-plus-one Euler products"
+    },
+    "zh": {
+      "contribution": "Lean 命题用不同素因子上的实数乘积定义数列，并要求对每个非负整数阈值，都有一个更大的指标使相邻两项严格上升。",
+      "credit": "乔舒亚·泽林斯基在《非亏数的小素因子》中定义了不同素因子上的乘积，并提出猜想三十四。同文的定理三十证明了该数列收敛到一。",
+      "motivation": "定理三十表明，阶乘加一的欧拉乘积数列收敛到一。泽林斯基询问，是否有无穷多个正整数指标，使下一项的乘积严格大于当前项。",
+      "statement": "记 $\\mathbb{P}$ 为素数集合。对正整数 $m$，定义其不同素因子上的乘积\n\n$$\nH(m)=\\prod_{\\substack{p\\mid m\\\\p\\in\\mathbb{P}}}\\frac{p}{p-1}.\n$$\n\n对每个非负整数 $N$，都存在正整数 $n>N$，使得\n\n$$\nH(n!+1)<H((n+1)!+1).\n$$",
+      "title": "泽林斯基关于阶乘加一的欧拉乘积无穷多次严格上升的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014837-E19A-FactorialPlusOneEulerProductsRiseInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "A cutoff of zero is included and still forces a positive witness. Every compared product input is at least two, and no prime factor has a zero denominator.",
+    "correspondence": {
+      "conclusion": "At each witness, the Euler product of the factorial at that index plus one is strictly less than the product of the next factorial plus one.",
+      "correspondence": "The frozen target expands the sequence definition and gives each source quantifier, its natural-number domain and the strict real comparison directly.",
+      "definitions": "The paper introduces strictly ordered prime divisors on page one, defines their product on page three and evaluates that product on factorials plus one on page sixteen.",
+      "hypotheses": "Every cutoff is a nonnegative integer, and its witness is strictly larger and hence positive. Both factorial arguments plus one lie in the domain of the product.",
+      "reviewer": "site-review-aHAFeijM-Zqovy-PmlG02odxkD1KjPulFO5FZ3EiN8U",
+      "scope": "The target covers the full Conjecture Thirty-Four. The printed definition under Conjecture Thirty-Five gives the same sequence. The separate factorial-power limit is Conjecture Thirty-Six.",
+      "source_statement": "Joshua Zelinsky’s Conjecture Thirty-Four on page sixteen asks for arbitrarily large indices with a strict increase of the sequence defined immediately before it."
+    },
+    "dependencies": "The target uses Mathlib for the factorial, finite products of prime divisors, real division and order. No conclusion of Theorem Thirty or Conjecture Thirty-Six is assumed.",
+    "domains": "Natural numbers model the nonnegative cutoffs and positive witnesses. Distinct prime factors are natural numbers, and the individual factors and their products are real.",
+    "nonvacuity": "Eligible indices exist beyond every cutoff, but their existence alone does not establish the strict comparison. The inequality is included in the same witness condition.",
+    "preparer": "site-publication-ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
+    "reviewer": "site-review-aHAFeijM-Zqovy-PmlG02odxkD1KjPulFO5FZ3EiN8U",
+    "source_sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784",
+    "target_digest": "4d915f839d9e687439dfe8fe18488b1eb12eba74386c7d24a33f2af9bf1b0165"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua Zelinsky"
+    ],
+    "locator": "Section Three, Conjecture Thirty-Four on page sixteen. The distinct-prime product is defined in the introduction on page three.",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky defined the product and posed this conjecture. Theorem Thirty of the same paper shows that the sequence of products in the conjecture converges to one.",
+    "revision": "ba78f9c5520599134a8ec20e8a0292b1fab8c7c3",
+    "sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784"
+  },
+  "source_digest": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784",
+  "sources": {
+    "README.md": {
+      "sha256": "a7488010910d144f07dfea0e093eef3d0f90b0190b586b17f4f9c0bacf32c784"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let H (m : ℕ) : ℝ :=\n    Finset.prod m.primeFactors (fun p => (p : ℝ) / ((p : ℝ) - 1))\n  ∀ N : ℕ, ∃ n : ℕ, N < n ∧\n    H (n.factorial + 1) < H ((n + 1).factorial + 1)\n",
+    "state": "preparing",
+    "target_digest": "4d915f839d9e687439dfe8fe18488b1eb12eba74386c7d24a33f2af9bf1b0165"
+  },
+  "target_id": "proposition"
+}
